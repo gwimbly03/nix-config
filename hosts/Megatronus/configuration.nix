@@ -259,7 +259,13 @@
     variables = envVars.system;
   };
 
-  services.udev.packages = [ pkgs.rwedid ];
+  services.udev.packages = [
+    pkgs.rwedid
+    (pkgs.writeTextDir "lib/udev/rules.d/72-razer-viper-v4-pro.rules" ''
+      SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="00e5", TAG+="uaccess"
+      SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="00e6", TAG+="uaccess"
+    '')
+  ];
   system.stateVersion = "26.05"; 
 
 }
