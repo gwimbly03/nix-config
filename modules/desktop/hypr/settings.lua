@@ -1,8 +1,8 @@
-local benq = "desc BenQ EX3210R"
-local lg = "desc Electronics 27GL650F"
+local benq = "desc:BNQ BenQ EX3210R"
+local lg = "desc:LG Electronics 27GL650F"
 
 hl.monitor({
-  output = "benq",
+  output = benq,
   mode = "2560x1440@165",
   position = "0x0",
   scale = 1,
@@ -10,7 +10,7 @@ hl.monitor({
 })
 
 hl.monitor({
-  output = "lg",
+  output = lg,
   mode = "1920x1080@144",
   position = "2560x0",
   scale = 1,
