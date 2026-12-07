@@ -74,6 +74,9 @@
     libpcap
     dnsutils
 
+    inputs.moonfin.packages.${pkgs.stdenv.hostPlatform.system}.moonfin-desktop
+
+
   ];
 }
 
