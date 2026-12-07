@@ -53,18 +53,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    moonfin = {
-      url = "github:Briaoeuidhtns/moonfin-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
 };
 
 
-outputs = { self, nixpkgs, home-manager, nixvim, nur, hyprland, nixcord, niri, stylix, serpantinum, moonfin, ... }@inputs:
+outputs = { self, nixpkgs, home-manager, nixvim, nur, hyprland, nixcord, niri, stylix, serpantinum, ... }@inputs:
   let
     uname = "gwimbly";
   in
   {
+    packages.x86_64-linux.moonfin-desktop =
+      nixpkgs.legacyPackages.x86_64-linux.callPackage ./pkgs/moonfin { };
+
     nixosConfigurations = {
       Cyclonus = nixpkgs.lib.nixosSystem {
         specialArgs = {

@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }: {
+{ pkgs, ... }: {
   environment.systemPackages = with pkgs; [
     acpi
     power-profiles-daemon
@@ -73,8 +73,8 @@
     tcpdump
     libpcap
     dnsutils
+    (pkgs.callPackage ../moonfin { })
 
-    inputs.moonfin.packages.${pkgs.stdenv.hostPlatform.system}.moonfin-desktop
 
 
   ];
