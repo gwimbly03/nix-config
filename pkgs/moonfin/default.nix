@@ -22,7 +22,7 @@ let
     }
     JSON
   '';
-  moonfin = pkgs.flutter350.buildFlutterApplication (finalAttrs: {
+  moonfin = pkgs.flutter347.buildFlutterApplication (finalAttrs: {
     pname = "moonfin-desktop";
     version = "2.7.0";
 
