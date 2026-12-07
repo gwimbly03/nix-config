@@ -19,8 +19,6 @@ in
 
   imports = [
     inputs.stylix.homeModules.stylix
-    inputs.dms.homeModules.dank-material-shell
-    inputs.dms-plugin-registry.homeModules.default
     inputs.serpantinum.homeManagerModules.default
     inputs.niri.homeModules.niri
     inputs.nixvim.homeModules.nixvim
