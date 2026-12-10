@@ -266,6 +266,6 @@
       SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="00e6", TAG+="uaccess"
     '')
   ];
-  system.stateVersion = "26.05"; 
+  system.stateVersion = envVars.stateVersion;
 
 }

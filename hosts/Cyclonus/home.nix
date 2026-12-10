@@ -1,14 +1,13 @@
 { config, pkgs, inputs, uname, envVars, ... }:
 
 let
-  #inherit (pkgs.stdenv.hostPlatform) system;
   allPackages = import ../../pkgs/Cyclonus/hm_packages.nix { inherit pkgs; };
 in
 {
   home = {
     username = uname;
     homeDirectory = "/home/${uname}";
-    stateVersion = "25.11";
+    stateVersion = envVars.stateVersion;
 
     packages = allPackages;
 
@@ -25,15 +24,16 @@ in
     inputs.nixcord.homeModules.nixcord
 
     ../../env/stylix/stylix.nix
-    #../../modules/desktop/dms/dms-shell-niri.nix
+    ../../modules/utils/zoxide.nix
+    ../../modules/utils/fzf.nix
     ../../modules/utils/fish/fish.nix
-    ../../modules/utils/fastfetch/fastfetch.nix
     ../../modules/desktop/niri/niri.nix
     ../../modules/desktop/serpantinum/serpantinum.nix
     ../../modules/apps/nixcord.nix
     ../../modules/nixvim/nixvim.nix
     ../../modules/utils/alacritty.nix
     ../../modules/utils/git.nix
+    ../../modules/utils/fastfetch/fastfetch.nix
     ../../modules/utils/ghostty.nix
     ../../modules/apps/obs.nix
     ../../modules/apps/brave.nix
@@ -54,16 +54,6 @@ in
 
   programs = {
     home-manager.enable = true;
-
-    zoxide = {
-      enable = true;
-      enableFishIntegration = true;
-    };
-
-    fzf = {
-      enable = true;
-      enableFishIntegration = true;
-    };
 
     nixvim = {
       extraPackages = with pkgs; [ wl-clipboard ];

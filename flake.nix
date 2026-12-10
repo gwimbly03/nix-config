@@ -73,7 +73,6 @@ outputs = { self, nixpkgs, home-manager, nixvim, nur, hyprland, nixcord, niri, s
         modules = [
           ./hosts/Cyclonus/configuration.nix
           inputs.stylix.nixosModules.stylix
-          inputs.home-manager.nixosModules.home-manager
         ];
       };
 

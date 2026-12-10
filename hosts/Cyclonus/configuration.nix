@@ -2,7 +2,7 @@
 {
   imports = [
     ./hardware-configuration.nix
-    #inputs.home-manager.nixosModules.home-manager
+    inputs.home-manager.nixosModules.home-manager
     ../../pkgs/Cyclonus/packages.nix
     ../../modules/utils/nautilus.nix
   ];
@@ -179,6 +179,6 @@
 
   services.udev.packages = [ pkgs.rwedid ];
 
-  system.stateVersion = "25.11";
+  system.stateVersion = envVars.stateVersion;
 }
 

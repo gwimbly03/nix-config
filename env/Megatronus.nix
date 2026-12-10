@@ -6,6 +6,7 @@ let
   };
 in
 (import ./env.nix) // {
+  stateVersion = "26.11";
   system = wayland // {
     QT_QPA_PLATFORMTHEME_QT6 = wayland.QT_QPA_PLATFORMTHEME;
     GDK_SCALE = "1";

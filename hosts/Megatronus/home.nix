@@ -9,7 +9,7 @@ in
   home = {
     username = uname;
     homeDirectory = "/home/${uname}";
-    stateVersion = "26.05";
+    stateVersion = envVars.stateVersion;
 
     pointerCursor.enable = true;
 
