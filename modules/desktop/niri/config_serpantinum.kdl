@@ -232,8 +232,6 @@ binds {
     XF86MonBrightnessDown { spawn "serpantinum" "brightness" "lower"; }
     XF86MonBrightnessUp { spawn "serpantinum" "brightness" "raise"; }
 
-    Print { spawn "serpantinum" "screenshot"; }
-    Shift+Print { spawn "serpantinum" "screenshot" "--edit"; }
     Mod+Print { spawn "serpantinum" "screenshot" "--edit"; }
     Mod+Shift+Print { spawn "serpantinum" "screenshot" "--full" "--edit"; }
 
@@ -260,7 +258,7 @@ binds {
     Mod+S { spawn "serpantinum" "msg" "toggle" "calendar"; }
     Mod+N { spawn "serpantinum" "msg" "toggle" "network"; }
     Mod+C { spawn "serpantinum" "msg" "toggle" "volume"; }
-    Mod+H { spawn "serpantinum" "msg" "toggle" "guide"; }
+    //Mod+H { spawn "serpantinum" "msg" "toggle" "guide"; }
     Mod+A { spawn "serpantinum" "msg" "toggle" "autohide"; }
 
     Mod+Left { focus-column-left; }

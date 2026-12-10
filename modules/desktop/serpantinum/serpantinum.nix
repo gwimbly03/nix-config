@@ -27,7 +27,7 @@
       };
 
       theme = {
-        fontFamily = "Adwaita Mono";
+        fontFamily = "Good Times";
         borderRadius = 12;
         matugen = true;
       };
