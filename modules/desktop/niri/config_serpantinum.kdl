@@ -215,6 +215,14 @@ binds {
  
    Mod+F { maximize-column; }
    Mod+Shift+F { fullscreen-window; }
+   Mod+Ctrl+F { expand-column-to-available-width; }
+   Mod+Shift+C { center-column; }
+   Mod+Ctrl+C { center-visible-columns; }
+
+   Mod+T { toggle-window-floating; }
+   Mod+Shift+T { switch-focus-between-floating-and-tiling; }
+   Mod+W { toggle-column-tabbed-display; }
+
    //Mod+O repeat=false { toggle-overview; }
    Mod+Backspace { toggle-overview; }
 
@@ -230,7 +238,7 @@ binds {
     Mod+Shift+Print { spawn "serpantinum" "screenshot" "--full" "--edit"; }
 
     XF86PowerOff { spawn "serpantinum" "lock"; }
-    Mod+Alt+L { spawn "serpantinum" "lock"; }
+    Mod+Ctrl+Alt+L { spawn "serpantinum" "lock"; }
 
     Mod+Space { spawn "playerctl" "play-pause"; }
     XF86AudioPause { spawn "playerctl" "play-pause"; }
@@ -248,7 +256,7 @@ binds {
     Mod+M { spawn "serpantinum" "msg" "toggle" "music"; }
     Mod+Comma { spawn "serpantinum" "msg" "toggle" "settings"; }
     Mod+X { spawn "serpantinum" "msg" "toggle" "system"; }
-    Mod+W { spawn "serpantinum" "msg" "toggle" "wallpaper"; }
+    Mod+Shift+W { spawn "serpantinum" "msg" "toggle" "wallpaper"; }
     Mod+S { spawn "serpantinum" "msg" "toggle" "calendar"; }
     Mod+N { spawn "serpantinum" "msg" "toggle" "network"; }
     Mod+C { spawn "serpantinum" "msg" "toggle" "volume"; }
@@ -259,6 +267,10 @@ binds {
     Mod+Right { focus-column-right; }
     Mod+Up { focus-window-or-workspace-up; }
     Mod+Down { focus-window-or-workspace-down; }
+    Mod+I { focus-window-or-workspace-up; }
+    Mod+K { focus-window-or-workspace-down; }
+    Mod+Shift+I { move-window-up-or-to-workspace-up; }
+    Mod+Shift+K { move-window-down-or-to-workspace-down; }
 
     Mod+Ctrl+Left { move-column-left; }
     Mod+Ctrl+Right { move-column-right; }
@@ -269,6 +281,10 @@ binds {
     Mod+Shift+Right { set-column-width "+5%"; }
     Mod+Shift+Up { set-window-height "-5%"; }
     Mod+Shift+Down { set-window-height "+5%"; }
+    Mod+Alt+J { set-column-width "-10%"; }
+    Mod+Alt+L { set-column-width "+10%"; }
+    Mod+Alt+I { set-window-height "-10%"; }
+    Mod+Alt+K { set-window-height "+10%"; }
 
     Mod+1 { spawn "serpantinum" "msg" "workspace" "1"; }
     Mod+2 { spawn "serpantinum" "msg" "workspace" "2"; }
