@@ -226,11 +226,11 @@ binds {
 
     Print { spawn "serpantinum" "screenshot"; }
     Shift+Print { spawn "serpantinum" "screenshot" "--edit"; }
-    Super+Print { spawn "serpantinum" "screenshot" "--full"; }
-    Super+Shift+Print { spawn "serpantinum" "screenshot" "--full" "--edit"; }
+    Mod+Print { spawn "serpantinum" "screenshot" "--edit"; }
+    Mod+Shift+Print { spawn "serpantinum" "screenshot" "--full" "--edit"; }
 
     XF86PowerOff { spawn "serpantinum" "lock"; }
-    Mod+L { spawn "serpantinum" "lock"; }
+    Mod+Alt+L { spawn "serpantinum" "lock"; }
 
     Mod+Space { spawn "playerctl" "play-pause"; }
     XF86AudioPause { spawn "playerctl" "play-pause"; }
@@ -238,19 +238,20 @@ binds {
     XF86AudioPrev { spawn "playerctl" "previous"; }
     XF86AudioNext { spawn "playerctl" "next"; }
     XF86AudioMicMute { spawn "serpantinum" "volume" "mic-toggle"; }
-    XF86AudioMute { spawn "serpantinum" "volume" "mute-toggle"; }
-    XF86AudioLowerVolume { spawn "serpantinum" "volume" "lower"; }
-    XF86AudioRaiseVolume { spawn "serpantinum" "volume" "raise"; }
+    XF86AudioMute allow-when-locked=true repeat=false { spawn "serpantinum" "volume" "mute-toggle"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "serpantinum" "volume" "lower"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "serpantinum" "volume" "raise"; }
 
     Mod+R { spawn "serpantinum" "reload"; }
     Mod+V { spawn "serpantinum" "msg" "toggle" "clipboard"; }
     Alt+Space { spawn "serpantinum" "msg" "toggle" "launcher"; }
     Mod+M { spawn "serpantinum" "msg" "toggle" "music"; }
-    Mod+Shift+B { spawn "serpantinum" "msg" "toggle" "system"; }
+    Mod+Comma { spawn "serpantinum" "msg" "toggle" "settings"; }
+    Mod+X { spawn "serpantinum" "msg" "toggle" "system"; }
     Mod+W { spawn "serpantinum" "msg" "toggle" "wallpaper"; }
     Mod+S { spawn "serpantinum" "msg" "toggle" "calendar"; }
     Mod+N { spawn "serpantinum" "msg" "toggle" "network"; }
-    Mod+Shift+V { spawn "serpantinum" "msg" "toggle" "volume"; }
+    Mod+C { spawn "serpantinum" "msg" "toggle" "volume"; }
     Mod+H { spawn "serpantinum" "msg" "toggle" "guide"; }
     Mod+A { spawn "serpantinum" "msg" "toggle" "autohide"; }
 
