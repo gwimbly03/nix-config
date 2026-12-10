@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   color1 = "#d6bc5d";
@@ -11,7 +11,28 @@ let
   color8 = "#c59c79";
   color9 = "#50C878";
   color10 = "#40B5AD";
+  serpantinum = {
+    "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json";
+    logo = {
+      type = "small";
+      color = {
+        "1" = "#a2c9fd";
+        "2" = "#d8bde4";
+        "3" = "#bbc7db";
+      };
+      padding = {
+        top = 1;
+        left = 2;
+        right = 3;
+      };
+    };
+    modules = lib.filter (module:
+      !(builtins.isAttrs module && builtins.elem module.type [ "de" "colors" ])
+    ) config.programs.fastfetch.settings.modules;
+  };
 in {
+
+  xdg.configFile."fastfetch/serpantinum.jsonc".text = builtins.toJSON serpantinum;
 
   programs.fastfetch = {
     enable = true;
@@ -34,7 +55,7 @@ in {
         "break"
         {
           type = "command";
-          text = "echo \${USER}@\${HOSTNAME}";
+          text = ''printf '%s@%s\n' "$(id -un)" "$(uname -n)"'';
           key = "      ";
           keyColor = color10;
         }
