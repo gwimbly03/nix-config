@@ -30,6 +30,21 @@
         fontFamily = "Good Times";
         borderRadius = 12;
         matugen = true;
+        # Home Manager supplies the Fastfetch preset.
+        apps = [
+          "alacritty"
+          "bat"
+          "cava"
+          "fish"
+          "fzf"
+          "gtk"
+          "kitty"
+          "lsd"
+          "neovim"
+          "qt"
+          "starship"
+          "superfile"
+        ];
       };
 
       notifications = {

@@ -14,16 +14,16 @@ let
   serpantinum = {
     "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json";
     logo = {
-      type = "small";
-      color = {
-        "1" = "#a2c9fd";
-        "2" = "#d8bde4";
-        "3" = "#bbc7db";
-      };
+      type = "chafa";
+      source = "${config.xdg.configHome}/fastfetch/serpantinum-logo.png";
+      width = 30;
+      height = 15;
+      preserveAspectRatio = true;
+      chafa.symbols = "half";
       padding = {
-        top = 1;
-        left = 2;
-        right = 3;
+        top = 5;
+        left = 3;
+        right = 4;
       };
     };
     modules = lib.filter (module:
@@ -32,6 +32,7 @@ let
   };
 in {
 
+  xdg.configFile."fastfetch/serpantinum-logo.png".source = ./nixos.png;
   xdg.configFile."fastfetch/serpantinum.jsonc".text = builtins.toJSON serpantinum;
 
   programs.fastfetch = {
