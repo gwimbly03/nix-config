@@ -28,7 +28,7 @@
       bind '$' __history_repeat_args
 
 
-      fastfetch
+      fastfetch -c serpantinum
     '';
 
     shellAliases = {
