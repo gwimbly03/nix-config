@@ -178,6 +178,9 @@
   };
 
   services.udev.packages = [ pkgs.rwedid ];
+  services.udev.extraRules = ''
+    SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ELAN901C:00 04F3:2C4E", ENV{ID_INPUT_TOUCHSCREEN}=="1", ENV{LIBINPUT_IGNORE_DEVICE}="1"
+  '';
 
   system.stateVersion = envVars.stateVersion;
 }
