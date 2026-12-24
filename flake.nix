@@ -56,7 +56,7 @@
     cryptarch = {
       url = "github:gwimbly03/Cryptarch";
       inputs.nixpkgs.follows = "nixpkgs";
-    }
+    };
 
 };
 
