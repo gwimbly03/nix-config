@@ -24,7 +24,7 @@ hl.window_rule({ match = { class = "^(org.quickshell)$" }, floating = true })
 -- Workspace assignments
 hl.window_rule({ name = "steam-workspace",    match = { class = "steam" },           workspace = "9 silent" })
 hl.window_rule({ name = "feishin-workspace",  match = { class = "feishin" },         workspace = "7" })
-hl.window_rule({ name = "discord-workspace",  match = { class = "discord" },         workspace = "6" })
+hl.window_rule({ name = "discord-phoenix-workspace",  match = { class = "com[.]discord[.]libdiscord" },         workspace = "6" })
 hl.window_rule({ name = "mpv-workspace",      match = { class = "mpv" },             workspace = "10" })
 
 hl.window_rule({
@@ -58,8 +58,8 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "discord-opacity",
-    match = { class = "discord" },
+    name = "discord-phoenix-opacity",
+    match = { class = "com[.]discord[.]libdiscord" },
     opacity = 0.92,
 })
 

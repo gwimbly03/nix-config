@@ -6,7 +6,7 @@ local home = os.getenv("HOME")
 -- Autostart applications
 hl.on("hyprland.start", function()
   hl.exec_cmd("serpantinumd start")
-  hl.exec_cmd("discord")
+  hl.exec_cmd("discord-phoenix")
   hl.exec_cmd("steam")
   hl.exec_cmd("feishin")
   hl.exec_cmd("wpctl set-volume 65 15.0")

@@ -138,7 +138,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="discord"
+    match app-id="^com[.]discord[.]libdiscord$"
     open-maximized true
     open-on-workspace "chat"
     opacity 0.90
