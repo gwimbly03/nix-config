@@ -75,6 +75,7 @@
     dnsutils
     (pkgs.callPackage ../moonfin { })
     inputs.cryptarch.packages.${pkgs.stdenv.hostPlatform.system}.default
+    flightcore
 
 
 

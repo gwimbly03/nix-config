@@ -490,11 +490,11 @@
         "xdph": "xdph"
       },
       "locked": {
-        "lastModified": 1798124285,
-        "narHash": "sha256-Ubibnwl+58sfVIy+jYfhVoj+cbURDJkgzi8Do0Ubq3E=",
+        "lastModified": 1798152127,
+        "narHash": "sha256-zo4mPEBAC7JstOACWefNUyxNcGHJ/2b0lmi0IfFLKO4=",
         "owner": "hyprwm",
         "repo": "Hyprland",
-        "rev": "ce64f81b295e8d55e4360ae1db7151687d70859f",
+        "rev": "eb2e20647629e210ea5e8add5a05ebc103a3fdd8",
         "type": "github"
       },
       "original": {
@@ -944,13 +944,13 @@
       "locked": {
         "lastModified": 1798136584,
         "narHash": "sha256-4KXBQKqxbsHZ0pXWZXeG7jtnO2ldK50XmuFwB+D6KOk=",
-        "owner": "FlameFlag",
+        "owner": "4evy",
         "repo": "nixcord",
         "rev": "35a41d5c87cb62567ad463b93dad3448c6431a35",
         "type": "github"
       },
       "original": {
-        "owner": "FlameFlag",
+        "owner": "4evy",
         "repo": "nixcord",
         "type": "github"
       }
@@ -1117,11 +1117,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1798151288,
-        "narHash": "sha256-T/bz5j7yNw0sxiYVfZ67m5OWZXlr4B5WCMD9FPXuBxE=",
+        "lastModified": 1798151821,
+        "narHash": "sha256-BdszHl0RGCNxtdCGB+DCuPUxQJhTYX5X9E/58JADq7s=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "798d0e5c47ae10c17298883a913cc30a0d417c6c",
+        "rev": "43bf6df0435589ac913df886ea39efb7d22ca466",
         "type": "github"
       },
       "original": {
