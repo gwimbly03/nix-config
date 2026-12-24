@@ -53,10 +53,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    cryptarch = {
+      url = "github:gwimbly03/Cryptarch";
+      inputs.nixpkgs.follows = "nixpkgs";
+    }
+
 };
 
 
-outputs = { self, nixpkgs, home-manager, nixvim, nur, hyprland, nixcord, niri, stylix, serpantinum, ... }@inputs:
+outputs = { self, nixpkgs, home-manager, nixvim, nur, hyprland, nixcord, niri, stylix, serpantinum, cryptarch, ... }@inputs:
   let
     uname = "gwimbly";
   in

@@ -74,6 +74,8 @@
     libpcap
     dnsutils
     (pkgs.callPackage ../moonfin { })
+    cryptarch.packages.${pkgs.stdenv.hostPlatform.system}.default
+
 
 
 
