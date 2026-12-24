@@ -33,7 +33,11 @@ let
 in {
 
   xdg.configFile."fastfetch/serpantinum-logo.png".source = ./nixos.png;
-  xdg.configFile."fastfetch/serpantinum.jsonc".text = builtins.toJSON serpantinum;
+  xdg.configFile."fastfetch/serpantinum.jsonc" = {
+    # The theme can replace this symlink with a generated config between switches.
+    force = true;
+    text = builtins.toJSON serpantinum;
+  };
 
   programs.fastfetch = {
     enable = true;
