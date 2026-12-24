@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, inputs, ... }: {
   environment.systemPackages = with pkgs; [
     acpi
     power-profiles-daemon
@@ -74,7 +74,7 @@
     libpcap
     dnsutils
     (pkgs.callPackage ../moonfin { })
-    cryptarch.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.cryptarch.packages.${pkgs.stdenv.hostPlatform.system}.default
 
 
 
