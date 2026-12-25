@@ -16,6 +16,19 @@ let
     Name=org.freedesktop.secrets
     Exec=${keyring}
   '';
+
+  # Finish service activation and any unlock prompt before Phoenix checks storage.
+  launchPhoenix = pkgs.writeShellScript "launch-discord-phoenix" ''
+    secret_tool=${pkgs.libsecret}/bin/secret-tool
+    if printf '%s' ready | "$secret_tool" store --label="Discord Phoenix keyring check" \
+      application discord-phoenix purpose startup-check; then
+      "$secret_tool" clear application discord-phoenix purpose startup-check
+    else
+      echo "Discord Phoenix could not write to its private keyring." >&2
+    fi
+
+    exec ${phoenix}/bin/discord-phoenix "$@"
+  '';
 in
 {
   home.packages = [
@@ -27,7 +40,7 @@ in
         rm "$out/bin/discord-phoenix"
         makeWrapper ${pkgs.dbus}/bin/dbus-run-session "$out/bin/discord-phoenix" \
           --prefix XDG_DATA_DIRS : "${service}/share:${pkgs.gcr_3}/share" \
-          --add-flags "-- ${phoenix}/bin/discord-phoenix"
+          --add-flags "-- ${launchPhoenix}"
       '';
     })
   ];
