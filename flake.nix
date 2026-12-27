@@ -64,6 +64,14 @@
 outputs = { self, nixpkgs, home-manager, nixvim, nur, hyprland, nixcord, niri, stylix, serpantinum, cryptarch, ... }@inputs:
   let
     uname = "gwimbly";
+    # The Python distribution is named pywalfox in the 2.9.0 wheel.
+    pywalfoxFix = {
+      nixpkgs.overlays = [
+        (_: prev: {
+          pywalfox-native = prev.pywalfox-native.overridePythonAttrs (_: { pname = "pywalfox"; });
+        })
+      ];
+    };
   in
   {
     packages.x86_64-linux.moonfin-desktop =
@@ -76,6 +84,7 @@ outputs = { self, nixpkgs, home-manager, nixvim, nur, hyprland, nixcord, niri, s
           envVars = import ./env/Cyclonus.nix;
         };
         modules = [
+          pywalfoxFix
           ./hosts/Cyclonus/configuration.nix
           inputs.stylix.nixosModules.stylix
         ];
@@ -87,6 +96,7 @@ outputs = { self, nixpkgs, home-manager, nixvim, nur, hyprland, nixcord, niri, s
             envVars = import ./env/Megatronus.nix;
           };
           modules = [
+            pywalfoxFix
             ./hosts/Megatronus/configuration.nix
             inputs.stylix.nixosModules.stylix
             inputs.home-manager.nixosModules.home-manager
