@@ -1121,11 +1121,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1798477761,
-        "narHash": "sha256-MhuA+cNcfDQSNuQ1u0qzOXzv0g+bNwOVOfGuSw5fAk8=",
+        "lastModified": 1798478845,
+        "narHash": "sha256-S8w+MvvlRudWL2s1G/KTO+PsZ8WEe9nMAUsQAsngyGY=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "82218da8e08b4eece3529e03708be4ce895531c7",
+        "rev": "22c352621bac872befa9ce8ba33028bd40a85f52",
         "type": "github"
       },
       "original": {
@@ -1206,11 +1206,11 @@
         "ski": "ski"
       },
       "locked": {
-        "lastModified": 1798457784,
-        "narHash": "sha256-7QsigZaCUokJJHUT8rt99PpB2Y/3+kj1R2IAWT+mppc=",
+        "lastModified": 1798479284,
+        "narHash": "sha256-+REno6AQZ49GUELUze9FC3tBffImwQjBzmMU8rkIL70=",
         "owner": "ilyamiro",
         "repo": "serpantinum",
-        "rev": "1d58ec50efc08134fdf2308d77f5317bc7b5e5aa",
+        "rev": "47b88ebe134fa99f70115a3e3ca97f8d05e46918",
         "type": "github"
       },
       "original": {

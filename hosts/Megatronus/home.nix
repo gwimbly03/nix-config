@@ -4,33 +4,6 @@ let
   inherit (pkgs.stdenv.hostPlatform) system;
   allPackages = import ../../pkgs/Megatronus/hm_packages.nix { inherit pkgs; };
   importModules = import ../../lib/imports.nix { inherit lib; };
-  # Nixpkgs builds the CLI with --skip-web-ui. Use only the matching
-  # release's static assets, keeping the Nix-built server and CLI.
-  opencodeRelease = pkgs.fetchurl {
-    url = "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-linux-x64.tar.gz";
-    hash = "sha256-Uoyo8x4SYKwS46GJgidjf+xSVP0ChvC1bb50C4uochc=";
-  };
-  opencodeWeb = pkgs.runCommand "opencode-web-2.6.7" { } ''
-    tar -xOzf ${opencodeRelease} > release
-    mkdir "$out"
-    ${pkgs.nodejs}/bin/node <<'JS'
-    const fs = require("node:fs");
-    const { brotliDecompressSync } = require("node:zlib");
-    const data = fs.readFileSync("release");
-    // OpenCode app-archive.ts stores a length-prefixed JSON file table.
-    const start = data.indexOf('{"LICENSE":[0,');
-    if (start < 4) throw Error("Missing OpenCode asset archive");
-    const body = start + data.readUInt32LE(start - 4);
-    const files = JSON.parse(data.subarray(start, body));
-    if (!files["index.html"]) throw Error("Missing web entry point");
-    for (const [name, [offset, length]] of Object.entries(files)) {
-      if (name.startsWith("/") || name.split("/").includes("..")) throw Error(name);
-      const dest = process.env.out + "/" + name;
-      fs.mkdirSync(require("node:path").dirname(dest), {recursive: true});
-      fs.writeFileSync(dest, brotliDecompressSync(data.subarray(body + offset, body + offset + length)));
-    }
-    JS
-  '';
 in
 {
   home = {
@@ -43,17 +16,6 @@ in
     packages = allPackages ++ [ pkgs.opencode ];
 
     sessionVariables = envVars.home;
-  };
-
-  systemd.user.services.opencode-web = {
-    Unit.Description = "OpenCode local web interface";
-    Service = {
-      ExecStart = "${pkgs.opencode}/bin/opencode serve --service --hostname 127.0.0.1 --port 4096";
-      Environment = "OPENCODE_WEB_DIR=${opencodeWeb}";
-      Restart = "on-failure";
-      RestartSec = 5;
-    };
-    Install.WantedBy = [ "default.target" ];
   };
 
   xdg.configFile."opencode/opencode.json".text =
