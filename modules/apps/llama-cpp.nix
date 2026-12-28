@@ -24,6 +24,8 @@ in
       models-dir = models;
       models-preset = "${presets}/models.ini";
       models-max = 1;
+      # Queue requests so concurrent prompts don't exhaust the shared KV cache.
+      parallel = 1;
       sleep-idle-seconds = 300;
     };
   };
@@ -56,6 +58,7 @@ in
       tail -n 0 -F "${home}/.steam/steam/logs/gameprocess_log.txt" |
         while IFS= read -r line; do
           [[ "$line" == *"adding PID "*"SteamLaunch AppId="* ]] || continue
+          if [[ -d /run/qwen-image ]]; then touch /run/qwen-image/steam || true; fi
           curl -fsS --max-time 5 "$api" |
             jq -c '.data[] | select(.status.value == "loaded" or .status.value == "loading") | {model: .id}' |
             while IFS= read -r payload; do

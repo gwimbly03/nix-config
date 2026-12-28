@@ -4,6 +4,8 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/apps/llama-cpp.nix
+    ../../modules/apps/qwen-image.nix
+    ../../modules/apps/caddy.nix
     inputs.home-manager.nixosModules.home-manager
     inputs.nix-citizen.nixosModules.default
     ../../pkgs/Megatronus/packages.nix
