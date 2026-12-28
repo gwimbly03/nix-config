@@ -35,7 +35,7 @@ host=Megatronus
 account=gwimbly
 
 mkdir -p "/mnt/home/$account"
-git clone https://github.com/towelie03/nix-config.git "/mnt/home/$account/.nix-config"
+git clone https://github.com/gwimbly03/nix-config.git "/mnt/home/$account/.nix-config"
 cd "/mnt/home/$account/.nix-config"
 ```
 
@@ -79,7 +79,7 @@ Clone to `~/.nix-config` as your regular user and set `uname` in `flake.nix` to 
 
 ```bash
 host=Megatronus
-git clone https://github.com/towelie03/nix-config.git "$HOME/.nix-config"
+git clone https://github.com/gwimbly03/nix-config.git "$HOME/.nix-config"
 cd "$HOME/.nix-config"
 cp /etc/nixos/hardware-configuration.nix "hosts/$host/hardware-configuration.nix"
 ```
