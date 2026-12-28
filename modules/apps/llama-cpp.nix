@@ -6,6 +6,15 @@ let
   presets = "${home}/.config/llama.cpp";
 in
 {
+  environment.systemPackages = [
+    (pkgs.writeTextFile {
+      name = "qwen";
+      destination = "/bin/qwen";
+      executable = true;
+      text = "#!${pkgs.python3}/bin/python3 -I\n" + builtins.readFile ./qwen.py;
+    })
+  ];
+
   services.llama-cpp = {
     enable = true;
     package = pkgs.llama-cpp.override { cudaSupport = true; };
@@ -16,6 +25,7 @@ in
       models-preset = "${presets}/models.ini";
       models-max = 1;
       sleep-idle-seconds = 300;
+      no-ui = true;
     };
   };
 
