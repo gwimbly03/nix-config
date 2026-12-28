@@ -12,7 +12,7 @@
     # TUI
     htop
     valent
-    ladybird
+    #ladybird
     android-tools
 
 

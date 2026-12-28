@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ../../modules/apps/llama-cpp.nix
     inputs.home-manager.nixosModules.home-manager
     inputs.nix-citizen.nixosModules.default
     ../../pkgs/Megatronus/packages.nix

@@ -1,26 +1,59 @@
-{ pkgs, ... }:
+{ config, pkgs, lib, uname, ... }:
 
 let
-  llama = pkgs.llama-cpp.override { cudaSupport = true; };
-  preset = (pkgs.formats.ini { }).generate "models-preset.ini" {
-    "Qwen4-35B-A3B-Uncensored" = {
-      hf-repo = "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF";
-      hf-file = "Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf";
-      ctx-size = 32768;
-      flash-attn = "on";
-      cache-type-k = "q8_0";
-      cache-type-v = "q8_0";
-    };
-  };
+  home = config.users.users.${uname}.home;
+  models = "${home}/Models";
+  presets = "${home}/.config/llama.cpp";
 in
 {
-  # No WantedBy target. Start manually with systemctl --user start llama-cpp.
-  systemd.user.services.llama-cpp = {
-    Unit.Description = "llama.cpp local inference server";
-    Service = {
-      ExecStart = "${llama}/bin/llama-server --host 127.0.0.1 --port 5030 --models-preset ${preset}";
-      CacheDirectory = "llama.cpp";
-      Environment = "LLAMA_CACHE=%C/llama.cpp";
+  services.llama-cpp = {
+    enable = true;
+    package = pkgs.llama-cpp.override { cudaSupport = true; };
+    settings = {
+      host = "127.0.0.1";
+      port = 5030;
+      models-dir = models;
+      models-preset = "${presets}/models.ini";
+      models-max = 1;
+      sleep-idle-seconds = 300;
     };
+  };
+
+  systemd.services.llama-cpp = {
+    wantedBy = lib.mkForce [ "multi-user.target" ];
+    serviceConfig = {
+      # Only expose the two model directories from the user's home.
+      User = uname;
+      DynamicUser = lib.mkForce false;
+      RemoveIPC = lib.mkForce false;
+      ProtectHome = lib.mkForce "tmpfs";
+      BindReadOnlyPaths = [ models presets ];
+    };
+  };
+
+  systemd.services.llama-steam-unload = {
+    description = "Unload local inference models on Steam game launch";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "llama-cpp.service" ];
+    path = [ pkgs.coreutils pkgs.curl pkgs.jq ];
+    serviceConfig = {
+      User = uname;
+      Restart = "always";
+      RestartSec = 5;
+    };
+    script = ''
+      api=http://127.0.0.1:5030/models
+      # Follow rotations and ignore previous launches at startup.
+      tail -n 0 -F "${home}/.steam/steam/logs/gameprocess_log.txt" |
+        while IFS= read -r line; do
+          [[ "$line" == *"adding PID "*"SteamLaunch AppId="* ]] || continue
+          curl -fsS --max-time 5 "$api" |
+            jq -c '.data[] | select(.status.value == "loaded" or .status.value == "loading") | {model: .id}' |
+            while IFS= read -r payload; do
+              curl -fsS --max-time 30 --json "$payload" "$api/unload" ||
+                echo "Steam launch detected but model unload failed" >&2
+            done
+        done
+    '';
   };
 }
