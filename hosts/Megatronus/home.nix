@@ -3,7 +3,6 @@
 let
   inherit (pkgs.stdenv.hostPlatform) system;
   allPackages = import ../../pkgs/Megatronus/hm_packages.nix { inherit pkgs; };
-  importModules = import ../../lib/imports.nix { inherit lib; };
 in
 {
   home = {
@@ -44,8 +43,6 @@ in
 
   imports = [
     inputs.stylix.homeModules.stylix
-    #inputs.dms.homeModules.dank-material-shell
-    #inputs.dms-plugin-registry.homeModules.default
     inputs.serpantinum.homeManagerModules.default
     inputs.nixvim.homeModules.nixvim
     inputs.nixcord.homeModules.nixcord
@@ -56,7 +53,6 @@ in
     ../../modules/utils/fzf.nix
     ../../modules/utils/fish/hypr_fish.nix
     ../../modules/desktop/hypr/hypr_lua.nix
-    #../../modules/desktop/dms/dms-shell.nix
     ../../modules/desktop/serpantinum/serpantinum.nix
     ../../modules/apps/nixcord.nix
     ../../modules/nixvim/nixvim.nix

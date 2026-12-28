@@ -1,7 +1,6 @@
 { config, lib, pkgs, inputs, uname, envVars, ... }:
 
 let
-  allPackages = import ../../pkgs/Cyclonus/hm_packages.nix { inherit pkgs; };
   inherit (config.stylix) fonts;
   qtSettings = version: {
     Appearance = {
@@ -53,8 +52,6 @@ in
     username = uname;
     homeDirectory = "/home/${uname}";
     stateVersion = envVars.stateVersion;
-
-    packages = allPackages;
 
     sessionVariables = envVars.home;
   };
