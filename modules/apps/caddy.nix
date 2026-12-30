@@ -7,6 +7,7 @@ let
   lanRule = "priority 5260 to ${lanSubnet} lookup main suppress_prefixlength 23";
   ip = "${pkgs.iproute2}/bin/ip";
   serve = "${pkgs.tailscale}/bin/tailscale serve --bg --https=443";
+  serveOpenCode = "${pkgs.tailscale}/bin/tailscale serve --bg --https=8443";
   # Nixpkgs builds the CLI with --skip-web-ui. Use only the matching
   # release's static assets, keeping the Nix-built server and CLI.
   opencodeRelease = pkgs.fetchurl {
@@ -63,10 +64,7 @@ in
       skip_install_trust
     '';
     extraConfig = ''
-      https://${lanIP}:9443 {
-        tls internal
-        @outside not remote_ip ${lanSubnet}
-        abort @outside
+      (opencode-ui) {
         header {
           X-Frame-Options DENY
           X-Content-Type-Options nosniff
@@ -82,6 +80,16 @@ in
           file_server
         }
       }
+      https://${lanIP}:9443 {
+        tls internal
+        @outside not remote_ip ${lanSubnet}
+        abort @outside
+        import opencode-ui
+      }
+      http://:8081 {
+        bind 127.0.0.1
+        import opencode-ui
+      }
     '';
   };
 
@@ -96,8 +104,14 @@ in
       Type = "oneshot";
       User = uname;
       RemainAfterExit = true;
-      ExecStart = "${serve} http://127.0.0.1:8080";
-      ExecStop = "${serve} http://127.0.0.1:5030";
+      ExecStart = [
+        "${serve} http://127.0.0.1:8080"
+        "${serveOpenCode} http://127.0.0.1:8081"
+      ];
+      ExecStop = [
+        "${serveOpenCode} http://127.0.0.1:49374"
+        "${serve} http://127.0.0.1:5030"
+      ];
       Restart = "on-failure";
       RestartSec = 15;
       TimeoutStartSec = 30;
