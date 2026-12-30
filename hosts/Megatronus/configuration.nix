@@ -4,7 +4,6 @@
   imports = [
     ./hardware-configuration.nix
     inputs.local-ai.nixosModules.default
-    ../../modules/apps/caddy.nix
     inputs.home-manager.nixosModules.home-manager
     inputs.nix-citizen.nixosModules.default
     ../../pkgs/Megatronus/packages.nix
