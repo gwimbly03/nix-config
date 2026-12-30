@@ -4,6 +4,7 @@
     ./hardware-configuration.nix
     inputs.home-manager.nixosModules.home-manager
     ../../pkgs/Cyclonus/packages.nix
+    ../../modules/utils/nix-secrets.nix
     ../../modules/utils/nautilus.nix
   ];
 

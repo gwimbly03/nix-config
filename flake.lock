@@ -954,6 +954,27 @@
         "type": "github"
       }
     },
+    "nix-secrets": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798569959,
+        "narHash": "sha256-DnrDtgL9a40dYKBa7FRkDVrDot2m3RK5g6WfBqEPijc=",
+        "owner": "unnamed-systems",
+        "repo": "nix-secrets",
+        "rev": "066b63f92e22c0029d4ce5c4215fb8036cd691a2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "unnamed-systems",
+        "ref": "v0.14.0",
+        "repo": "nix-secrets",
+        "type": "github"
+      }
+    },
     "nixcord": {
       "inputs": {
         "home-manager": "home-manager_2",
@@ -1210,6 +1231,7 @@
         "niri": "niri",
         "nix-citizen": "nix-citizen",
         "nix-gaming": "nix-gaming_2",
+        "nix-secrets": "nix-secrets",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs_2",
         "nixvim": "nixvim",

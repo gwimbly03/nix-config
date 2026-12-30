@@ -1,0 +1,1 @@
+Encrypted nix-secrets storage (one <name>.enc per secret).

@@ -63,6 +63,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nix-secrets = {
+      url = "github:unnamed-systems/nix-secrets/v0.14.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
 };
 
 

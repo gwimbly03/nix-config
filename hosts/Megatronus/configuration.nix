@@ -10,6 +10,7 @@
     ../../pkgs/Megatronus/packages.nix
     ../../modules/steam/steam.nix
     ../../modules/utils/lact.nix
+    ../../modules/utils/nix-secrets.nix
     ../../modules/steam/nix-citizen.nix
     ../../modules/utils/nautilus.nix
     ../../modules/utils/openrgb/openrgb.nix
