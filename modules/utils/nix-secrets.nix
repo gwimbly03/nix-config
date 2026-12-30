@@ -34,8 +34,11 @@ in
     secrets = {
       # Seeded from the current /etc/shadow hash; mounted for user creation
       # at /run/nix-secrets-for-users/secrets/hashedPassword.
+      # Shared across hosts, so it overrides defaultRecipients and must be
+      # addressed to every host plus recovery.
       hashedPassword = {
         neededForUsers = true;
+        recipients = [ "recovery" "Megatronus" "Cyclonus" ];
       };
     };
   };
