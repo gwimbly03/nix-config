@@ -174,3 +174,28 @@ the Qwen MCP tools for web_search, generate_image and create_gif. Search
 queries leave the PC for TinyFish. Only send public terms. Shell and file
 tools remain in OpenCode. The browser animation canvas and upload editor
 remain in the llama.cpp web UI.
+
+## OpenCode snapshot sharing
+
+Use `/share` or `/share 1h` to publish a static snapshot immediately on
+Tailscale Funnel port 10000. The default lifetime is 24 hours. Anyone
+with the URL can read it. Use `/share preview` to choose messages first.
+
+Use `/shares` to see expiration times, `/unshare <id>` for one link, or
+`/unshare` for all links in this conversation. Keep the PC online.
+
+### Live links and manual edits
+
+Use `/share live` or `/share live 1h` to publish immediately with automatic updates. Future prompts and final replies then appear without further
+approval. Static links remain the default.
+
+Use `/shares` to find an ID, then `/update <id>` in the original conversation.
+Review the selected messages. Check **Include future messages automatically**
+to keep or enable live updates. Leave it unchecked to freeze the link.
+The URL and original expiry stay the same. Older links without saved
+selections require you to select messages again.
+
+In preview mode the helper prints both the private review URL and the reserved Tailscale
+URL. The latter stays inactive until you publish. Open the private preview
+on this PC, optionally name the page and review the selection. After
+publishing, run `/shares` in the original chat to recover its public URLs.

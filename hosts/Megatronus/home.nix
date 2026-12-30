@@ -18,6 +18,7 @@ in
   };
 
   programs.localAI = {
+    sharing.enable = true;
     enable = true;
     configDir = "/home/${uname}/.nix-config/modules/ai";
   };
