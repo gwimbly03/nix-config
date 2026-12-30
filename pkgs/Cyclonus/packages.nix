@@ -10,6 +10,7 @@
     power-profiles-daemon
     networkmanagerapplet
     codex
+    opencode
     adw-gtk3
     feishin
     brave-origin
