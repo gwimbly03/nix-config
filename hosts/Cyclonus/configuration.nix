@@ -8,6 +8,12 @@
     ../../modules/utils/nautilus.nix
   ];
 
+  security.nix-secrets.secrets.opencodePassword = {
+    owner = uname;
+    mode = "0400";
+    recipients = [ "Cyclonus" "recovery" ];
+  };
+
   time.timeZone = "America/Vancouver";
 
   nixpkgs.config = {

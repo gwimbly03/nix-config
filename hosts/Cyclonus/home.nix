@@ -1,4 +1,4 @@
-{ config, lib, pkgs, inputs, uname, envVars, ... }:
+{ config, osConfig, lib, pkgs, inputs, uname, envVars, ... }:
 
 let
   inherit (config.stylix) fonts;
@@ -54,6 +54,23 @@ in
     stateVersion = envVars.stateVersion;
 
     sessionVariables = envVars.home;
+  };
+
+  programs.fish.functions.oc = {
+    description = "Connect to OpenCode on Megatronus over Tailscale";
+    body = ''
+      set -l secret ${lib.escapeShellArg osConfig.security.nix-secrets.secrets.opencodePassword.path}
+      if not test -r "$secret"; or not test -s "$secret"
+        echo "OpenCode password unavailable. Check nix-secrets on Cyclonus." >&2
+        return 1
+      end
+      set -lx OPENCODE_PASSWORD (string collect < "$secret")
+      if test -z "$OPENCODE_PASSWORD"
+        echo "OpenCode password is empty." >&2
+        return 1
+      end
+      command opencode --server https://megatronus.tail408cbd.ts.net:8443
+    '';
   };
 
   nixpkgs.config.allowUnfree = true;
