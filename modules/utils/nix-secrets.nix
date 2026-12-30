@@ -30,5 +30,16 @@ in
 
     # Every secret is encrypted to this host's identity plus recovery.
     defaultRecipients = [ "recovery" config.networking.hostName ];
+
+    secrets = {
+      # Seeded from the current /etc/shadow hash; mounted for user creation
+      # at /run/nix-secrets-for-users/secrets/hashedPassword.
+      hashedPassword = {
+        neededForUsers = true;
+      };
+    };
   };
+
+  users.users.${uname}.hashedPasswordFile =
+    config.security.nix-secrets.secrets.hashedPassword.path;
 }
