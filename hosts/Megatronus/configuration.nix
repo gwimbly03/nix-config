@@ -19,7 +19,7 @@
     enable = true;
     user = uname;
     # ProtectHome hides symlink targets outside the mounted preset directory.
-    presetsDir = "${config.users.users.${uname}.home}/.nix-config/modules/ai";
+    presetsDir = "${config.users.users.${uname}.home}/Documents/local-ai/runtime";
     steamUnload = true;
     tailnetHost = "megatronus.tail408cbd.ts.net";
   };

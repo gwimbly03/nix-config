@@ -9,6 +9,8 @@ This flake manages two NixOS systems. Home Manager is part of each system config
 
 The output names and directory names are case-sensitive. The command examples use Bash and select `Megatronus`. Change the host to `Cyclonus` when setting up that machine.
 
+Megatronus reads editable AI files from [the local AI checkout](https://github.com/gwimbly03/nix_localai/tree/main/runtime) at `~/Documents/local-ai/runtime`. Keep that checkout in place. The flake lock pins the module code separately.
+
 ## Install from the NixOS live ISO
 
 ### 1. Boot the installer and mount the target disks
@@ -36,6 +38,10 @@ account=gwimbly
 
 mkdir -p "/mnt/home/$account"
 git clone https://github.com/gwimbly03/nix-config.git "/mnt/home/$account/.nix-config"
+if [[ $host == Megatronus ]]; then
+  mkdir -p "/mnt/home/$account/Documents"
+  git clone https://github.com/gwimbly03/nix_localai.git "/mnt/home/$account/Documents/local-ai"
+fi
 cd "/mnt/home/$account/.nix-config"
 ```
 
@@ -66,6 +72,10 @@ Set a root password when prompted. Then set the regular user’s password in the
 ```bash
 nixos-enter --root /mnt --command "/nix/var/nix/profiles/system/sw/bin/passwd '$account'"
 nixos-enter --root /mnt --command "/nix/var/nix/profiles/system/sw/bin/chown -R '$account:users' '/home/$account/.nix-config'"
+if [[ $host == Megatronus ]]; then
+  nixos-enter --root /mnt --command "/nix/var/nix/profiles/system/sw/bin/chown '$account:users' '/home/$account/Documents'"
+  nixos-enter --root /mnt --command "/nix/var/nix/profiles/system/sw/bin/chown -R '$account:users' '/home/$account/Documents/local-ai'"
+fi
 nixos-enter --root /mnt --command "/nix/var/nix/profiles/system/sw/bin/chown '$account:users' '/home/$account'"
 ```
 
@@ -80,6 +90,10 @@ Clone to `~/.nix-config` as your regular user and set `uname` in `flake.nix` to 
 ```bash
 host=Megatronus
 git clone https://github.com/gwimbly03/nix-config.git "$HOME/.nix-config"
+if [[ $host == Megatronus && ! -e $HOME/Documents/local-ai ]]; then
+  mkdir -p "$HOME/Documents"
+  git clone https://github.com/gwimbly03/nix_localai.git "$HOME/Documents/local-ai"
+fi
 cd "$HOME/.nix-config"
 cp /etc/nixos/hardware-configuration.nix "hosts/$host/hardware-configuration.nix"
 ```

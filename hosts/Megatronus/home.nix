@@ -1,4 +1,4 @@
-{  pkgs, inputs, uname, envVars, ... }:
+{  pkgs, osConfig, inputs, uname, envVars, ... }:
 
 let
   inherit (pkgs.stdenv.hostPlatform) system;
@@ -20,7 +20,7 @@ in
   programs.localAI = {
     sharing.enable = true;
     enable = true;
-    configDir = "/home/${uname}/.nix-config/modules/ai";
+    configDir = osConfig.services.localAI.presetsDir;
   };
 
   nixpkgs.config.allowUnfree = true;
