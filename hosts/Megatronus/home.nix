@@ -1,4 +1,4 @@
-{  pkgs, inputs, lib, uname, envVars, ... }:
+{  pkgs, inputs, uname, envVars, ... }:
 
 let
   inherit (pkgs.stdenv.hostPlatform) system;
@@ -12,36 +12,20 @@ in
 
     pointerCursor.enable = true;
 
-    packages = allPackages ++ [ pkgs.opencode ];
+    packages = allPackages;
 
     sessionVariables = envVars.home;
   };
 
-  xdg.configFile."opencode/opencode.json".text =
-    let model = "Qwen4-35B-A3B-Uncensored";
-    in builtins.toJSON {
-      model = "llamacpp/${model}";
-      providers.llamacpp = {
-        name = "Local llama.cpp";
-        package = "@opencode/ai/providers/openai-compatible";
-        settings = {
-          baseURL = "http://127.0.0.1:5030/v1";
-          apiKey = "local";
-        };
-        models.${model} = {
-          name = model;
-          capabilities.tools = true;
-          limit = {
-            context = 32768;
-            output = 8192;
-          };
-        };
-      };
-    };
+  programs.localAI = {
+    enable = true;
+    configDir = "/home/${uname}/.nix-config/modules/ai";
+  };
 
   nixpkgs.config.allowUnfree = true;
 
   imports = [
+    inputs.local-ai.homeManagerModules.default
     inputs.stylix.homeModules.stylix
     inputs.serpantinum.homeManagerModules.default
     inputs.nixvim.homeModules.nixvim

@@ -53,6 +53,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    local-ai = {
+      url = "github:gwimbly03/nix_localai";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     cryptarch = {
       url = "github:gwimbly03/Cryptarch";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -76,6 +81,8 @@ outputs = { self, nixpkgs, home-manager, nixvim, nur, hyprland, nixcord, niri, s
   {
     packages.x86_64-linux.moonfin-desktop =
       nixpkgs.legacyPackages.x86_64-linux.callPackage ./pkgs/moonfin { };
+
+    nixosModules.localAI = inputs.local-ai.nixosModules.default;
 
     nixosConfigurations = {
       Cyclonus = nixpkgs.lib.nixosSystem {

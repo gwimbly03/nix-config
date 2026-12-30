@@ -3,8 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/apps/llama-cpp.nix
-    ../../modules/apps/qwen-image.nix
+    inputs.local-ai.nixosModules.default
     ../../modules/apps/caddy.nix
     inputs.home-manager.nixosModules.home-manager
     inputs.nix-citizen.nixosModules.default
@@ -15,6 +14,15 @@
     ../../modules/utils/nautilus.nix
     ../../modules/utils/openrgb/openrgb.nix
   ];
+
+  services.localAI = {
+    enable = true;
+    user = uname;
+    # ProtectHome hides symlink targets outside the mounted preset directory.
+    presetsDir = "${config.users.users.${uname}.home}/.nix-config/modules/ai";
+    steamUnload = true;
+    tailnetHost = "megatronus.tail408cbd.ts.net";
+  };
 
   # Timezone
   time.timeZone = "America/Vancouver";
