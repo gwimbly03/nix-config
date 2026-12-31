@@ -790,11 +790,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798686329,
-        "narHash": "sha256-YPZ0CFvH5qQNAnsUGeDcA2JiqbJZzoo6kOiEhKv/44k=",
+        "lastModified": 1798687949,
+        "narHash": "sha256-4pitocR8kk5/VHeUYZtKfLbGBHudeUTyySssEqa1/sw=",
         "owner": "gwimbly03",
         "repo": "nix_localai",
-        "rev": "46462c0f19eff937d22e3051d942e2f74b9f5d6f",
+        "rev": "e880f2f0a01cbe4af990ff1135f1550d9a25b127",
         "type": "github"
       },
       "original": {
