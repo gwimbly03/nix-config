@@ -20,6 +20,7 @@
     user = uname;
     # ProtectHome hides symlink targets outside the mounted preset directory.
     presetsDir = "${config.users.users.${uname}.home}/Documents/local-ai/runtime";
+    cudaArchitecture = "120"; # GeForce RTX 5070 Ti
     steamUnload = true;
     tailnetHost = "megatronus.tail408cbd.ts.net";
   };
